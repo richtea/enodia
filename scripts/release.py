@@ -15,7 +15,6 @@ Helpers used by the release workflows:
     verify V                     pyproject.toml, uv.lock and CHANGELOG.md all describe release V
     pep440 V                     print the PEP 440 form of V (1.2.0-rc.1 -> 1.2.0rc1)
     is-prerelease V              print true or false
-    clean-notes                  read release notes on stdin, print them without Markdown link definitions
     check-newer V --existing F   V is strictly greater than every version listed in F (one per line, '-' = stdin)
     parse-branch REF             print the version from a chore/release-<version> branch name
 """
@@ -58,7 +57,6 @@ RELEASE_VERSION_RE = re.compile(rf"^({_NUM})\.({_NUM})\.({_NUM})(?:-(alpha|beta|
 _IDENT = r"(?:0|[1-9]\d*|\d*[A-Za-z-][0-9A-Za-z-]*)"
 SEMVER_RE = re.compile(rf"^v?({_NUM})\.({_NUM})\.({_NUM})(?:-({_IDENT}(?:\.{_IDENT})*))?(?:\+[0-9A-Za-z.-]+)?$")
 CHANGELOG_HEADING_RE = re.compile(r"^##\s+\[?([^\]\s]+)\]?")
-LINK_DEFINITION_RE = re.compile(r"^ {0,3}\[[^\]]+\]:\s*\S+.*$")
 
 
 class ReleaseError(Exception):
@@ -138,17 +136,6 @@ def changelog_versions(text: str) -> list[Version]:
             continue
         versions.append(Version.parse(m.group(1)))
     return versions
-
-
-def strip_link_definitions(notes: str) -> str:
-    """Remove Markdown link definitions from release notes.
-
-    Works around a bug in kac 3.1.0: `query` counts the changelog's trailing link definitions as part of the oldest
-    release's notes (https://github.com/release-flow/keep-a-changelog-action/issues/98). Once a fixed kac is pinned in
-    tools/kac, this can go, along with the `clean-notes` step in release-pr-merged.yml.
-    """
-    lines = [line for line in notes.splitlines() if not LINK_DEFINITION_RE.match(line)]
-    return "\n".join(lines).strip() + "\n"
 
 
 def project_version(root: Path) -> str:
@@ -380,7 +367,7 @@ def bump_changelog(
     runner.query(cmd, cwd=workdir)
     out = runner.query([str(kac), "query", "--changelog", str(copy), "--version", "latest"], cwd=workdir).stdout
     info = json.loads(out)
-    return copy, info["version"], strip_link_definitions(info.get("release-notes") or "")
+    return copy, info["version"], info.get("release-notes") or ""
 
 
 def existing_versions(runner: Runner, root: Path, repo: str) -> list[str]:
@@ -543,7 +530,6 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("version")
     p.add_argument("--existing", required=True, help="file with one version per line, or - for stdin")
     sub.add_parser("parse-branch", help="print the version in a release branch name").add_argument("ref")
-    sub.add_parser("clean-notes", help="strip Markdown link definitions from release notes on stdin")
     return parser
 
 
@@ -568,8 +554,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                     check_newer(parse_release_version(args.version), source.read().splitlines())
             case "parse-branch":
                 print(parse_branch(args.ref))
-            case "clean-notes":
-                sys.stdout.write(strip_link_definitions(sys.stdin.read()))
     except ReleaseError as e:
         prefix = "::error::" if os.environ.get("GITHUB_ACTIONS") == "true" else "error: "
         print(f"{prefix}{e}", file=sys.stderr)
