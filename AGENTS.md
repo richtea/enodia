@@ -73,6 +73,9 @@ Do not do any of the following unless the user explicitly asks for that action, 
   cover the release type (and the version or `--preid`, if used). Use `--yes` or `--skip-checks` only if the user
   approves that option too.
 
+Pull requests into `main` must be squash merged (`gh pr merge --squash`). This still needs explicit approval. Never use
+a merge commit or rebase merge, or change the repository's merge settings or rulesets to allow one.
+
 Approval covers only the action and changes it was given for. It does not carry over to later changes, and approval
 to commit is not approval to push. A request to fix or finish something is not approval for any of these actions.
 If one seems appropriate, finish the work, summarise the changes, then ask and wait for an answer.
