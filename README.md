@@ -1,7 +1,15 @@
-# Enodia
+<div align="center">
 
-![Enodia icon](assets/enodia-icon-128-light.png#gh-light-mode-only)
-![Enodia icon](assets/enodia-icon-128-dark.png#gh-dark-mode-only)
+# <picture><source media="(prefers-color-scheme: dark)" srcset="assets/enodia-icon.svg"><source media="(prefers-color-scheme: light)" srcset="assets/enodia-icon-light.svg"><img alt="Enodia icon" src="assets/enodia-icon-light.svg" width="64" height="64" align="absmiddle"></picture>&nbsp;Enodia
+
+**An OAuth 2.1 gateway for MCP servers that only support a static bearer token**
+
+[![CI](https://github.com/richtea/enodia/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/richtea/enodia/actions/workflows/ci.yml?query=branch%3Amain)
+[![Release](https://img.shields.io/github/v/release/richtea/enodia?sort=semver)](https://github.com/richtea/enodia/releases/latest)
+[![Container image](https://img.shields.io/badge/ghcr.io-richtea%2Fenodia-2496ED?logo=docker&logoColor=white)](https://github.com/richtea/enodia/pkgs/container/enodia)
+[![Licence](https://img.shields.io/github/license/richtea/enodia?label=licence)](LICENSE)
+
+</div>
 
 Enodia is an OAuth 2.1 resource-server gateway for [Model Context Protocol](https://modelcontextprotocol.io) servers
 that only support a static bearer token. It is named after the Greek goddess of entrances and protection.
