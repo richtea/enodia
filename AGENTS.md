@@ -30,7 +30,7 @@ repository. Use `example.com` names in documentation and tests.
   `chore/release-<version>` pull request that bumps `CHANGELOG.md`, `pyproject.toml` and `uv.lock`. Merging it creates a
   draft GitHub release, and publishing that release (plus approving the `release` environment) publishes the image.
   Never edit release versions by hand, push `v*` tags, or create releases yourself. Agents may run
-  `scripts/release.py prepare ... --dry-run`, but run it without `--dry-run` only when explicitly told to.
+  `scripts/release.py prepare ... --dry-run`; a real run needs explicit approval (see below).
   `scripts/release.py` is stdlib-only Python and is tested in `tests/test_release_script.py`. The `kac` changelog
   CLI is pinned by hash in `tools/kac/package-lock.json`; change it only through `npm install --package-lock-only`.
 
@@ -62,3 +62,26 @@ Maintain `CHANGELOG.md` using the Keep a Changelog 2.0 format
 - Do not create dated release sections (`YYYY-MM-DD`) or version tags yourself: `scripts/release.py prepare` turns
   `[Unreleased]` into the release section and leaves a new empty `[Unreleased]` above it.
 - Releases are refused if `[Unreleased]` is empty, so record every user-facing change there.
+
+## Actions that need explicit approval
+
+Do not do any of the following unless the user explicitly asks for that action, or agrees when you propose it:
+
+- commit, amend, merge, rebase or push;
+- create, update, merge or close a pull request, or make any other change on GitHub, including through `gh` or its API;
+- run `scripts/release.py prepare` without `--dry-run`. It commits, pushes and opens a pull request. Approval must
+  cover the release type (and the version or `--preid`, if used). Use `--yes` or `--skip-checks` only if the user
+  approves that option too.
+
+Pull requests into `main` must be squash merged (`gh pr merge --squash`). This still needs explicit approval. Never use
+a merge commit or rebase merge, or change the repository's merge settings or rulesets to allow one.
+
+Approval covers only the action and changes it was given for. It does not carry over to later changes, and approval
+to commit is not approval to push. A request to fix or finish something is not approval for any of these actions.
+If one seems appropriate, finish the work, summarise the changes, then ask and wait for an answer.
+
+Never publish a release or approve the `release` environment; leave those to the user. The other release
+restrictions under "Rules" still apply, even with approval. This repository is public, so anything pushed is
+immediately visible and may be impossible to fully retract.
+
+Read-only commands (such as `git status`, `git diff` and `gh pr view`) and `prepare --dry-run` do not need approval.

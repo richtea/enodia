@@ -99,8 +99,11 @@ gh attestation verify oci://ghcr.io/<owner>/enodia:<version> --owner <owner>
 
 These settings live in GitHub, not in this repository. Set them up before the first release.
 
+- **Settings → General → Pull Requests**: allow squash merging only. Turn off merge commits and rebase merging.
 - **Rulesets → `main`**:
-  - require a pull request (0 approvals is fine for a single maintainer);
+  - require a pull request (0 approvals is fine for a single maintainer), with **Squash** as the only allowed merge
+    method;
+  - require linear history;
   - require the status checks *Build and test / Test*, *Build and test / Smoke test image* and *Release PR check*;
   - block force pushes and deletion.
 - **Rulesets → tags `v*`**: two rulesets, both targeting `refs/tags/v*`. They have to be separate because a
