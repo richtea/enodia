@@ -7,6 +7,6 @@
     "node": ">=24"
   },
   "dependencies": {
-    "@release-flow/keep-a-changelog": "3.1.0"
+    "@release-flow/keep-a-changelog": "3.2.0"
   }
 }

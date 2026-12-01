@@ -67,7 +67,7 @@ jobs:
 
       - name: Get the release notes
         id: notes
-        uses: release-flow/keep-a-changelog-action@d09809647db30665ded070fe40267c574b357edd # v3.1.0
+        uses: release-flow/keep-a-changelog-action@26bdceef66116579a12f19fdb749a3a83be431fb # v3.2.0
         with:
           command: query
           version: ${{ steps.version.outputs.version }}
@@ -82,9 +82,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          # clean-notes works around a kac bug that adds link definitions to the oldest release's notes:
-          # https://github.com/release-flow/keep-a-changelog-action/issues/98
-          printf '%s\n' "$NOTES" | python3 -I scripts/release.py clean-notes > "$RUNNER_TEMP/notes.md"
+          printf '%s\n' "$NOTES" > "$RUNNER_TEMP/notes.md"
           extra=()
           if [[ "$PRERELEASE" == "true" ]]; then extra+=(--prerelease); fi
           url=$(gh release create "v$VERSION" --repo "$REPO" --draft --target "$TARGET" --title "v$VERSION" \

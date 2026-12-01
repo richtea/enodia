@@ -106,15 +106,6 @@ def test_parse_branch():
             release.parse_branch(ref)
 
 
-def test_strip_link_definitions():
-    notes = (
-        "### Added\n\n- See [the docs](https://example.com/docs)\n\n"
-        "[Unreleased]: https://github.com/example/enodia/compare/v0.1.0...HEAD\n\n"
-        "[0.1.0]: https://github.com/example/enodia/releases/tag/v0.1.0\n"
-    )
-    assert release.strip_link_definitions(notes) == "### Added\n\n- See [the docs](https://example.com/docs)\n"
-
-
 # --- input validation ---------------------------------------------------------------------------------------------
 
 
