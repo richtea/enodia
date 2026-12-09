@@ -5,7 +5,7 @@ description = "OAuth resource-server gateway for MCP servers that only support a
 requires-python = ">=3.13"
 license = "MIT"
 dependencies = [
-    "fastmcp==4.1.8",
+    "fastmcp==4.2.6",
     "joserfc==1.8.0",
     "starlette==1.10.0",
     "uvicorn==0.54.0",
